@@ -1,0 +1,898 @@
+/* ================================================
+   ΜΕΛΙ ΑΓΡΟΥ — main.css  MOBILE ONLY v6.1
+   ================================================ */
+
+:root {
+  --color-bg:          #F7F0E3;
+  --color-bg-alt:      #EDE2CA;
+  --color-surface:     #FFFDF6;
+  --color-border:      #DDD0B0;
+
+  --color-amber:       #C17B10;
+  --color-amber-light: #E9A52A;
+  --color-amber-pale:  #FBE8B0;
+  --color-amber-glow:  rgba(193,123,16,0.2);
+
+  --color-dark:        #1E0F00;
+  --color-dark-mid:    #4A2800;
+  --color-text:        #2C1600;
+  --color-text-soft:   #5A3D20;
+  --color-text-muted:  #8B6F47;
+
+  /* ΕΝΙΑΙΟ FONT - DM Sans παντού */
+  --font-body:    'DM Sans', system-ui, -apple-system, sans-serif;
+
+  /* ΜΕΓΑΛΥΤΕΡΑ, ΠΙΟ ΕΝΤΟΝΑ ΜΕΓΕΘΗ */
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-md:   1.125rem;  /* 18px */
+  --text-lg:   1.25rem;   /* 20px */
+  --text-xl:   1.5rem;    /* 24px */
+  --text-2xl:  1.75rem;   /* 28px */
+  --text-3xl:  2rem;      /* 32px */
+
+  --space-1:.25rem; --space-2:.5rem;  --space-3:.75rem;
+  --space-4:1rem;   --space-5:1.25rem; --space-6:1.5rem;
+  --space-8:2rem;   --space-10:2.5rem; --space-12:3rem;
+
+  --radius-sm:.5rem; --radius-md:1rem; --radius-lg:1.25rem; --radius-xl:1.5rem;
+
+  --shadow-sm:  0 2px 8px rgba(30,15,0,0.08);
+  --shadow-md:  0 4px 16px rgba(30,15,0,0.12);
+  --shadow-lg:  0 8px 32px rgba(30,15,0,0.18);
+  --shadow-amber: 0 4px 16px rgba(193,123,16,0.3);
+
+  --ease-out:    cubic-bezier(0.22,1,0.36,1);
+  --dur: 0.2s;
+}
+
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { font-size:16px; scroll-behavior:smooth; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--color-text);
+  background: var(--color-bg);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+a { color:var(--color-amber); text-decoration:none; font-weight: 500; }
+
+/* ══════════════════════════════════════════════
+   HEADER - PREMIUM CLEAN VERSION
+══════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════
+   HEADER - FINAL CLEAN VERSION
+══════════════════════════════════════════════ */
+.header {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-dark);
+  overflow: hidden;
+  width: 100%;
+}
+
+.header__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  overflow: hidden;
+  padding: var(--space-4);
+  background: var(--color-dark); /* πρόσθεσε αυτό */
+}
+
+.header__overlay {
+  position: absolute; 
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 80%, rgba(193,123,16,0.3) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(30,15,0,0.2) 0%, rgba(30,15,0,0.8) 100%);
+  z-index: 1;
+}
+
+.header__inner {
+  position: relative; 
+  z-index: 2;
+  text-align: center;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+/* ΜΕΓΑΛΟ ΚΑΙ ΣΤΑΘΕΡΟ ΛΟΓΟΤΥΠΟ */
+.header__logo {
+  position: relative;
+  width: 280px; /* Το μέγεθος που σου άρεσε */
+  height: auto;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: headerReveal 0.8s var(--ease-out) both;
+}
+
+.main-logo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border: 1px solid rgba(242,168,43,0.15);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+}
+
+/* ΚΕΙΜΕΝΟ ΚΑΤΩ ΑΠΟ ΤΟ ΛΟΓΟΤΥΠΟ */
+.header__badge {
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  color:#ffd740;
+  letter-spacing: 0.15em;
+  text-align: center;
+  line-height: 1.8; /* Αυξήθηκε λίγο για να έχουν απόσταση οι δύο σειρές μεταξύ τους */
+  text-transform: uppercase;
+  opacity: 0.85;
+  
+  /* ΕΝΕΡΓΟΠΟΙΗΣΗ ΓΙΑ ΤΙΣ ΓΡΑΜΜΕΣ ΚΑΙ ΣΤΕΝΕΜΑ */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  max-width: 85%; /* Στενεύει το συνολικό πλάτος του κειμένου για να κάθεται πιο μαζεμένο */
+}
+
+/* ΟΙ ΔΥΟ ΠΛΑΪΝΕΣ ΓΡΑΜΜΕΣ */
+.header__badge::before,
+.header__badge::after {
+  content: "";
+  display: inline-block;
+  width: 25px;            /* Το μάκρος της γραμμής */
+  height: 1px;            /* Το πάχος της γραμμής */
+  background: rgba(248, 166, 23, 0.35); /* Χρυσό/μελένιο χρώμα με διαφάνεια */
+  flex-shrink: 0;         /* Κρατάει τις γραμμές σταθερές χωρίς να μικραίνουν στα κινητά */
+}
+
+/* VIDEO SECTION - ΜΕΓΑΛΥΤΕΡΟ ΥΨΟΣ */
+.header__video-wrap {
+  width: 100%;
+  height: 220px; /* από 350px */
+  overflow: hidden;
+  position: relative;
+  background: #000;
+}
+
+.header__video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* REVEAL ANIMATION */
+@keyframes headerReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+
+
+
+
+
+/* ══════════════════════════════════════════════
+   PRODUCTS GRID - 2 COLUMNS ΓΙΑ MOBILE
+══════════════════════════════════════════════ */
+.products {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* ✅ 2 ΣΤΗΛΕΣ */
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(193,123,16,0.1) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(233,165,42,0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #0e0700 0%, var(--color-dark) 100%);
+}
+
+/* ══════════════════════════════════════════════
+   CARD
+══════════════════════════════════════════════ */
+.card {
+  background: var(--color-bg-alt);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s var(--ease-out);
+  will-change: transform, opacity;
+  border-top: none; /* αφαίρεσε το border-top */
+}
+
+.card--in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card:active { 
+  transform: scale(0.98) !important; 
+  box-shadow: var(--shadow-sm) !important;
+  border-color: rgba(193,123,16,0.15);
+}
+
+.card__thumb {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+  flex-shrink: 0;
+  /* ❌ Αφαίρεσε: background, padding, display:flex, align-items, justify-content */
+}
+
+.card__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  /* αφαίρεσε transform: scale(0.85) και transform-origin */
+}
+
+.card__badge {
+  display: none !important; /* Καταργεί τελείως το ταμπελάκι «ΠΕΥΚΟΜΕΛΟ» */
+}
+
+.card__drip {
+  position: absolute;
+  bottom: -1px; left:0; right:0;
+  height: 12px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card__drip::before {
+  content:'';
+  display:block;
+  width:100%; height:100%;
+  background: var(--color-surface);
+  clip-path: ellipse(55% 100% at 50% 100%);
+}
+
+/* ΤΟ ΜΕΛΙΝΙ BACKGROUND ΣΤΑ ΓΡΑΜΜΑΤΑ */
+.card__body {
+  padding: var(--space-4) var(--space-3) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+  background: rgba(193, 123, 16, 0.07);
+}
+/* Η ΕΓΧΡΩΜΗ ΒΟΥΛΑ (ΚΑΠΑΚΙ) */
+.card__color-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%; /* Κάνει τη βούλα τελείως στρογγυλή */
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15); /* Μια μικρή σκιά για να «γράφει» ωραία */
+}
+
+.card__name {
+  font-family: var(--font-body);
+  font-size: var(--text-base); 
+  font-weight: 700;
+  color: var(--color-dark);
+  line-height: 1.4;            
+}
+
+.card__origin {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.card__weight {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-soft);
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+
+.card__price {
+  font-family: var(--font-body);
+  font-size: var(--text-sm); 
+  font-weight: 800;
+  color: var(--color-amber); /* Το χρυσό/μελένιο χρώμα που είχες αρχικά */
+}
+
+.empty {
+  grid-column:1/-1; text-align:center;
+  padding: var(--space-12) var(--space-4);
+  font-size: var(--text-lg); 
+  font-weight: 500;
+  color:var(--color-text-muted);
+}
+
+/* ══════════════════════════════════════════════
+   HONEY STRIP
+══════════════════════════════════════════════ */
+.honey-strip {
+  background: var(--color-dark);
+  overflow: hidden;
+  padding: var(--space-3) 0;
+  border-top: 1px solid rgba(242,168,43,0.12);
+  border-bottom: 1px solid rgba(242,168,43,0.12);
+}
+
+.honey-strip__inner {
+  display: flex;
+  gap: var(--space-5);
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(251,232,176,0.5);
+}
+
+.honey-strip__inner span { flex-shrink:0; }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════════════════════════
+   MODAL
+══════════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed; inset:0;
+  background: rgba(10,4,0,0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex; align-items: flex-end;
+  opacity:0; pointer-events:none;
+  transition: opacity 0.25s var(--ease-out);
+}
+.modal-overlay.is-open { opacity:1; pointer-events:all; }
+
+.modal {
+  background: var(--color-surface);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  width:100%; 
+  max-height: 92dvh;
+  overflow-y:auto; 
+  overscroll-behavior:contain;
+  position:relative;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--ease-out);
+  will-change: transform;
+  padding-top: 0;
+}
+.modal--open    { transform: translateY(0); }
+.modal--closing { transform: translateY(100%); }
+
+.modal::before {
+  content:''; display:block;
+  width:36px; height:4px;
+  background:var(--color-border);
+  border-radius:2px; margin:8px auto 0;
+}
+
+.modal__close {
+  position:absolute; 
+  top: var(--space-4); 
+  right: var(--space-4); 
+  z-index:10;
+  width: 44px; 
+  height: 44px; 
+  border-radius:50%;
+  border: 2px solid var(--color-border);
+  background:var(--color-bg); 
+  cursor:pointer;
+  display:flex; 
+  align-items:center; 
+  justify-content:center;
+  flex-direction:column; 
+  gap:4px;
+  transition: all var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.modal__close:active { 
+  transform:scale(0.92); 
+  background: var(--color-bg-alt);
+}
+.modal__close span {
+  display:block; 
+  width:16px; 
+  height:2px;
+  background:var(--color-text-soft); 
+  border-radius:2px;
+}
+.modal__close span:first-child { transform: rotate(45deg) translateY(1px); }
+.modal__close span:last-child  { transform: rotate(-45deg) translateY(-1px); }
+
+.modal__hero {
+  position: relative;
+  width: 100%;
+  height: 250px;           /* Ρυθμίζουμε ένα γεμάτο ύψος για να φαίνεται η εικόνα */
+  margin: 0;               /* Μηδενίζουμε τυχόν εξωτερικά κενά */
+  padding: 0;              /* Μηδενίζουμε εσωτερικά κενά για να κολλάει η φωτό στην κορυφή */
+  overflow: hidden;
+  background-color: transparent;
+}
+
+/* 2. Η ΦΩΤΟΓΡΑΦΙΑ (Κολλάει πάνω και γεμίζει το πλάτος) */
+.modal__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* Γεμίζει όλο το hero χωρίς να αφήνει λευκά κενά */
+  object-position: center;  /* Κεντράρει το θέμα της φωτογραφίας */
+  display: block;
+}
+
+/* 3. ΤΟ ΚΑΘΑΡΟ ΣΒΗΣΙΜΟ (GRADIENT) ΠΡΟΣ ΤΑ ΓΡΑΜΜΑΤΑ */
+.modal__hero::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Δημιουργεί ένα ομαλό σβήσιμο που ξεκινάει διάφανο από πάνω και καταλήγει στο κρεμ χρώμα του site σου ακριβώς εκεί που είναι τα γράμματα */
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 253, 246, 0) 40%,    /* Διάφανο για να φαίνεται καθαρά το πάνω μέρος */
+    rgba(255, 253, 246, 0.8) 85%,  /* Απαλό σβήσιμο */
+    rgba(255, 253, 246, 1) 100%    /* Απόλυτη ένωση με το φόντο των γραμμάτων */
+  );
+  pointer-events: none;
+}
+
+
+
+
+.modal__emoji {
+  font-size: 4rem; 
+  line-height:1;
+  filter: drop-shadow(0 6px 16px rgba(0,0,0,0.12));
+  animation: modalEmojiIn 0.5s var(--ease-out) both;
+}
+@keyframes modalEmojiIn {
+  from { transform:scale(0.5); opacity:0; }
+  to   { transform:scale(1); opacity:1; }
+}
+
+.modal__body {
+  padding: var(--space-4) var(--space-4) var(--space-8);
+  animation: modalBodyIn 0.35s 0.1s var(--ease-out) both;
+}
+@keyframes modalBodyIn {
+  from { opacity:0; transform:translateY(12px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+.modal__cat {
+  display:block; 
+  font-size:var(--text-xs); 
+  font-weight: 700;
+  letter-spacing:0.1em; 
+  text-transform:uppercase;
+  color:var(--color-amber); 
+  margin-bottom:var(--space-1);
+}
+
+.modal__title {
+  font-family:var(--font-body); 
+  font-size:var(--text-xl);
+  font-weight: 800;
+  color:var(--color-dark);
+  line-height:1.2; 
+  margin-bottom:var(--space-3);
+  letter-spacing: -0.02em;
+}
+
+.modal__desc {
+  font-size:var(--text-sm); 
+  font-weight: 400;
+  color:var(--color-text-soft);
+  line-height:1.7; 
+  margin-bottom:var(--space-4);
+}
+
+.modal__meta {
+  background: var(--color-bg);
+  border-radius:var(--radius-md);
+  padding:var(--space-4);
+  margin-bottom:var(--space-4);
+  display:flex; 
+  flex-direction:column; 
+  gap:var(--space-3);
+  border:1px solid var(--color-border);
+}
+
+.modal__meta-row { 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+}
+.modal__meta-row dt { 
+  font-size:var(--text-sm); 
+  font-weight: 500;
+  color:var(--color-text-muted); 
+}
+.modal__meta-row dd { 
+  font-size:var(--text-sm); 
+  font-weight: 700;
+  color:var(--color-dark-mid); 
+}
+
+.modal__footer { 
+  display:flex; 
+  align-items:center; 
+  justify-content:space-between; 
+  gap:var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.modal__price {
+  font-family:var(--font-body); 
+  font-size:var(--text-xl);
+  font-weight: 800;
+  color:var(--color-amber);
+}
+
+.modal__cta {
+  flex-shrink:0;
+  display:inline-flex; 
+  align-items:center; 
+  justify-content:center;
+  background: linear-gradient(135deg, var(--color-dark-mid), var(--color-dark));
+  color:var(--color-amber-pale);
+  font-size:var(--text-sm);
+  font-weight: 700;
+  letter-spacing:0.02em;
+  padding: var(--space-3) var(--space-5);
+  border-radius: 2rem;
+  box-shadow: var(--shadow-amber);
+  transition: all var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+.modal__cta:active { 
+  transform:scale(0.96); 
+  box-shadow: none;
+  background: var(--color-dark);
+}
+
+/* MODAL TABS */
+.modal__tabs {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: var(--space-4);
+}
+
+.modal__tab {
+  flex: 1;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: var(--space-3) var(--space-2);
+  cursor: pointer;
+  transition: all var(--dur) var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+}
+
+.modal__tab:active {
+  color: var(--color-amber-light);
+}
+
+.modal__tab.active {
+  color: var(--color-amber);
+  border-bottom-color: var(--color-amber);
+}
+
+/* GALLERY */
+.modal__gallery {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 0 var(--space-4) 0;
+  margin-bottom: var(--space-2);
+}
+.modal__gallery::-webkit-scrollbar { display: none; }
+
+.modal__gallery-img {
+  height: 90px;
+  width: 110px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  border: 2px solid var(--color-border);
+}
+
+/* SECTIONS */
+.modal__section {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal__section-title {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-dark-mid);
+  margin-bottom: var(--space-3);
+}
+
+.modal__section-text {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-text-soft);
+  line-height: 1.7;
+}
+
+/* BENEFITS LIST */
+.modal__benefits {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.modal__benefit {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-amber);
+  line-height: 1.5;
+}
+
+/* VITAMINS GRID */
+.modal__vitamins {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.modal__vitamin {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.modal__vitamin-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.modal__vitamin-value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-amber);
+}
+
+/* NUTRITION GRID - 2 columns για mobile */
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: var(--space-2);
+}
+
+.nutrition-grid div {
+  background: rgba(193,123,16,0.08);
+  padding: 12px 8px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  border: 1px solid rgba(193,123,16,0.15);
+}
+
+.nutrition-grid span {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-1);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.nutrition-grid strong {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-dark);
+}
+
+/* WARNING */
+.modal__warning {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-amber);
+  background: rgba(193,123,16,0.08);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-amber);
+  line-height: 1.5;
+}
+
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+/* ══════════════════════════════════════════════
+   FOOTER - PREMIUM FIXED VERSION
+══════════════════════════════════════════════ */
+.footer {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-dark);
+  color: rgba(251, 232, 176, 0.6);
+  padding: var(--space-8) var(--space-4);
+  border-top: 1px solid rgba(242, 168, 43, 0.15); /* Διακριτική χρυσή γραμμή στην αρχή */
+}
+
+.footer__comb {
+  position: absolute; 
+  inset: 0; 
+  pointer-events: none;
+}
+.footer__comb svg { width: 100%; height: 100%; }
+
+.footer__inner {
+  position: relative; 
+  z-index: 1;
+  text-align: center;
+  display: flex; 
+  flex-direction: column; 
+  align-items: center;
+  gap: var(--space-4); /* Περισσότερος αέρας μεταξύ των ενοτήτων */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ΛΙΣΤΑ ΣΤΟΙΧΕΙΩΝ ΕΠΙΚΟΙΝΩΝΙΑΣ */
+.footer__info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.footer__info-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: rgba(251, 232, 176, 0.85);
+}
+
+/* Τα χρυσά εικονίδια */
+.footer__info-item i {
+  color: #ffd740; /* Το χρυσό του λογοτύπου σου */
+  font-size: 15px;
+  width: 20px;
+}
+
+.footer__info-item a {
+  color: rgba(251, 232, 176, 0.85);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.footer__info-item a:hover {
+  color: #ffd740;
+}
+
+/* ΔΙΑΤΑΞΗ ΤΗΛΕΦΩΝΩΝ (Κινητό & Σταθερό) */
+.footer__phones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer__phone-sep {
+  color: rgba(242, 168, 43, 0.3);
+  font-weight: 300;
+}
+
+/* SOCIAL MEDIA ΚΟΥΜΠΙΑ */
+.footer__socials {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 5px;
+}
+
+.footer__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(242, 168, 43, 0.05);
+  border: 1px solid rgba(242, 168, 43, 0.2);
+  color: #ffd740;
+  font-size: 18px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* Εφέ όταν περνάει το ποντίκι πάνω από τα social */
+.footer__social-link:hover {
+  background: #ffd740;
+  color: var(--color-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(242, 168, 43, 0.25);
+}
+
+/* PREMIUM ΣΥΝΘΗΜΑ */
+.footer__note {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(251, 232, 176, 0.5);
+  line-height: 1.6;
+  margin: var(--space-2) 0 0 0;
+}
+
+/* COPYRIGHT */
+.footer__copy {
+  width: 100%;
+  margin-top: 5px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(251, 232, 176, 0.08);
+}
+
+.footer__copy p {
+  font-size: 11px;
+  color: rgba(251, 232, 176, 0.35);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.footer-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
